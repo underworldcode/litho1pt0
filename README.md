@@ -30,7 +30,7 @@ pip install litho1pt0
 ```
 
 This pulls in `numpy` and `stripy`. `litho1pt0` itself is pure Python
-(Python 3.9 or newer); the compiled code lives in `stripy`.
+(Python 3.10 or newer); the compiled code lives in `stripy`.
 
 `stripy` wheels up to 2.3.3 on PyPI were built against NumPy 1.x. With those,
 use `pip install "numpy<2" litho1pt0`, or install a NumPy-2 build of `stripy`

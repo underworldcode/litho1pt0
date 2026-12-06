@@ -7,7 +7,7 @@ name = "litho1pt0"
 version = "1.6.0"
 description = "Python interface to the LITHO1.0 / CRUST1.0 models, based on stripy"
 readme = "README.md"
-requires-python = ">=3.9"
+requires-python = ">=3.10"
 license = "LGPL-3.0-or-later"
 license-files = ["COPYING", "COPYING.LESSER", "LICENCE"]
 authors = [{ name = "Louis Moresi" }, { name = "Ben Mather" }]
