@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "litho1pt0"
+version = "1.6.0"
+description = "Python interface to the LITHO1.0 / CRUST1.0 models, based on stripy"
+readme = "README.md"
+requires-python = ">=3.9"
+license = "LGPL-3.0-or-later"
+license-files = ["COPYING", "COPYING.LESSER", "LICENCE"]
+authors = [{ name = "Louis Moresi" }, { name = "Ben Mather" }]
+dependencies = [
+    "numpy>=1.19.3",
+    "stripy>=2.0",
+]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering",
+]
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[project.urls]
+Homepage = "https://github.com/underworldcode/litho1pt0"
+Documentation = "https://underworldcode.github.io/litho1pt0"
+
+[tool.setuptools.packages.find]
+include = ["litho1pt0*"]   # data/ and Notebooks/ are data-only folders shipped via package-data
+
+[tool.setuptools.package-data]
+litho1pt0 = [
+    "data/*.npz",
+    "Notebooks/litho1pt0/*.ipynb",
+    "Notebooks/litho1pt0/data/*.nc",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

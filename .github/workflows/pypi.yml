@@ -1,0 +1,46 @@
+name: Build / publish
+
+# Builds the sdist and the (pure-Python) wheel on every push and PR;
+# publishes to PyPI when a GitHub release is published.
+#
+# Publishing uses PyPI trusted publishing: add this repository / workflow
+# (pypi.yml, environment "pypi") as a trusted publisher on the litho1pt0
+# project at pypi.org. No API token secret is needed.
+
+on:
+  push:
+  pull_request:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build sdist and wheel
+        run: pipx run build
+      - name: Check metadata
+        run: pipx run twine check --strict dist/*
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/
+
+  publish:
+    needs: build
+    if: github.event_name == 'release' && github.event.action == 'published'
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist/
+      - uses: pypa/gh-action-pypi-publish@release/v1
