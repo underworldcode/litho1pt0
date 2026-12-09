@@ -16,8 +16,8 @@ You should have received a copy of the GNU Lesser General Public License
 along with Litho1pt0.  If not, see <http://www.gnu.org/licenses/>.
 """
 
-import pkg_resources as _pkg_resources
-from distutils import dir_util as _dir_util
+import shutil as _shutil
+from importlib.resources import files as _files
 
 def install_documentation(path="./Litho1pt0-Notebooks"):
     """Install the example notebooks for litho1pt0 in the given location
@@ -41,10 +41,10 @@ def install_documentation(path="./Litho1pt0-Notebooks"):
 
     """
 
-    ## Question - overwrite or not ? shutils fails if directory exists.
+    # Existing files in `path` with the same names are overwritten.
 
-    Notebooks_Path = _pkg_resources.resource_filename('litho1pt0', 'Notebooks')
+    Notebooks_Path = str(_files('litho1pt0') / 'Notebooks')
 
-    ct = _dir_util.copy_tree(Notebooks_Path, path, preserve_mode=1, preserve_times=1, preserve_symlinks=1, update=0, verbose=1, dry_run=0)
+    _shutil.copytree(Notebooks_Path, path, dirs_exist_ok=True)
 
     return

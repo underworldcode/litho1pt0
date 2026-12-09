@@ -23,13 +23,13 @@ import stripy as stripy
 import numpy as np
 import subprocess
 import shutil as shutil
-import pkg_resources
+from importlib.resources import files as _files
 
 from collections import OrderedDict as _OrderedDict
 
-DATA_PATH  = pkg_resources.resource_filename('litho1pt0', 'data/')
-L1pt0_FILE = pkg_resources.resource_filename('litho1pt0', 'data/litho_data.npz')
-C1pt0_FILE = pkg_resources.resource_filename('litho1pt0', 'data/Crust1pt0-regionalisation.npz')
+DATA_PATH  = str(_files('litho1pt0') / 'data') + '/'
+L1pt0_FILE = str(_files('litho1pt0') / 'data' / 'litho_data.npz')
+C1pt0_FILE = str(_files('litho1pt0') / 'data' / 'Crust1pt0-regionalisation.npz')
 
 ##
 ## These are the data structures needed to decode the litho1.0 and crust1.0 files
@@ -188,7 +188,7 @@ def crust_type_at(lat=None, lon=None):
     lats = np.array(lat)
     lons = np.array(lon%360)
 
-    iVals = ((90.0-lats)%180).astype(np.int)
+    iVals = ((90.0-lats)%180).astype(int)
     jVals = (lons%360.0).astype(int)
 
     # i = int((-lat+90.0)%180)
@@ -267,10 +267,13 @@ def property_on_depth_profile(lat, lon, depths, quantity_ID="DENSITY"):
     # should assert here that the three arrays are equal size
 
     for i in range(0, nlayers, 1 ):
-        layer_depths[i], err = _interpolator.interpolate( np.radians(lon1), np.radians(lat1),
+        # interpolate() returns length-1 arrays for the single (lon, lat) point
+        depth_i, err = _interpolator.interpolate( np.radians(lon1), np.radians(lat1),
                                       _litho_data[i,l1_data_decode["DEPTH"]], order=1)
-        layer_properties[i], err = _interpolator.interpolate( np.radians(lon1), np.radians(lat1),
+        prop_i, err = _interpolator.interpolate( np.radians(lon1), np.radians(lat1),
                                       _litho_data[i,l1_data_decode[quantity_ID]], order=1)
+        layer_depths[i] = depth_i[0]
+        layer_properties[i] = prop_i[0]
 
 
     A = -layer_depths
